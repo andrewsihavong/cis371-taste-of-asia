@@ -64,6 +64,38 @@
       </p>
     </div>
   </section>
+  <section class="featured">
+    <h2>From Our Kitchen</h2>
+    <p>A little taste of home.</p>
+
+    <div class="dishes">
+      <div class="dish">
+        <div class="dish-image">Food photo</div>
+        <h3>Heavenly Beef</h3>
+      </div>
+
+      <div class="dish">
+        <div class="dish-image">Food photo</div>
+        <h3>Lao Sausage</h3>
+      </div>
+
+      <div class="dish">
+        <div class="dish-image">Food photo</div>
+        <h3>Pho</h3>
+      </div>
+    </div>
+    <v-btn color="#d4af67" to="/menu"> Explore Our Menu </v-btn>
+  </section>
+  <section class="reserve">
+    <h2>There's a Place for You at Our Table</h2>
+
+    <p>
+      Whether you're celebrating a special occasion or simply enjoying a meal
+      with loved ones, we look forward to welcoming you.
+    </p>
+
+    <v-btn color="#002419" to="/reservations"> Reserve a Table </v-btn>
+  </section>
 </template>
 <style scoped>
 .hero {
@@ -154,7 +186,63 @@ blockquote span {
   font-weight: 400;
   font-style: normal;
 }
+.featured {
+  background-color: #002419;
+  color: #f5efe4;
+  text-align: center;
+  padding: 60px 8%;
+}
 
+.featured h2 {
+  font-size: 45px;
+  color: #d4af67;
+}
+
+.dishes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.dish {
+  flex: 1;
+  min-width: 220px;
+  max-width: 350px;
+}
+
+.dish-image {
+  background-color: #103e32;
+  height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dish h3 {
+  font-size: 30px;
+  font-weight: 500;
+  margin-top: 15px;
+  color: #d4af67;
+}
+.reserve {
+  background-color: #f5efe4;
+  color: #002419;
+  text-align: center;
+  padding: 80px 8%;
+}
+
+.reserve h2 {
+  font-size: 45px;
+  font-weight: 500;
+}
+
+.reserve p {
+  max-width: 600px;
+  margin: 20px auto 30px;
+  line-height: 1.7;
+}
 @media (max-width: 768px) {
   .story {
     flex-direction: column;

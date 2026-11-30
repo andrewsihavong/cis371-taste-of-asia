@@ -23,7 +23,7 @@ import logo from "./assets/logo.png";
 </script>
 <style scoped>
 header {
-  background-color: #063b2d;
+  background-color: #002419;
   border-bottom: 2px solid #d4af67;
   display: flex;
   justify-content: space-between;
@@ -32,7 +32,8 @@ header {
 }
 
 header img {
-  width: 110px;}
+  width: 145px;
+}
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -48,5 +49,17 @@ nav .v-btn:hover {
   header {
     flex-direction: column;
   }
+}
+</style>
+
+<style>
+.v-application {
+  font-family: "Poppins", sans-serif;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Cormorant Garamond", serif;
 }
 </style>

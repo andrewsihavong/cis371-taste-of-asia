@@ -1,3 +1,172 @@
 <template>
-  <h1>Taste of Asia</h1>
+  <section class="hero">
+    <h1>Taste of Asia</h1>
+    <p>Authentic Thai, Lao & Vietnamese Cuisine</p>
+    <div class="hero-buttons">
+      <v-btn color="#d4af67" to="/menu"> View Menu </v-btn>
+      <v-btn variant="outlined" to="/reservations"> Reserve a Table </v-btn>
+    </div>
+  </section>
+  <section class="story">
+    <div class="story-image">
+      <p>Restaurant photo</p>
+    </div>
+
+    <div class="story-text">
+      <h2>Our Story</h2>
+      <h3>From our family to yours.</h3>
+
+      <p>
+        Taste of Asia started with a dream, a love for food, and a little taste
+        of home.
+      </p>
+
+      <p>
+        Our owner, Lina Vongkaysone, was born in Chicago and moved to Laos
+        around the age of 10. Adjusting to a new way of life wasn't always easy,
+        but she quickly fell in love with the bold, spicy, sour and sweet
+        flavors of Laos.
+      </p>
+
+      <blockquote>
+        "What I loved most about the food in Laos was that every bite had
+        something different to offer. The flavors were bold, and nothing was
+        ever boring."
+        <span>— Lina Vongkaysone</span>
+      </blockquote>
+
+      <p>
+        At 25, Lina returned to the United States as a single mother with a
+        dream of opening her own restaurant and sharing the recipes she grew to
+        love. Through years of hard work and determination, that dream became
+        Taste of Asia.
+      </p>
+
+      <p>
+        For about a decade at our current location, Taste of Asia has welcomed
+        our community with the flavors of Thailand, Laos and Vietnam.
+      </p>
+
+      <blockquote>
+        "I've always wanted to share the food that brought me comfort, hoping it
+        could bring that same warmth and happiness to others and make them feel
+        a little closer to home."
+        <span>— Lina Vongkaysone</span>
+      </blockquote>
+
+      <p>
+        Whether it's your first visit or you've been coming here for years,
+        there's always a place for you at our table.
+      </p>
+
+      <p>
+        <strong>Welcome to Taste of Asia.</strong>
+      </p>
+    </div>
+  </section>
 </template>
+<style scoped>
+.hero {
+  background-color: #002419;
+  color: #f5efe4;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 60px;
+  font-weight: normal;
+  color: #d4af67;
+}
+
+.hero p {
+  font-size: 20px;
+  margin: 15px 0 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.story {
+  background-color: #f5efe4;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 60px 8%;
+}
+
+.story-image {
+  background-color: #ddd5c7;
+  min-height: 400px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.story-text {
+  flex: 1;
+  color: #222222;
+}
+
+.story-text h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 40px;
+  color: #002419;
+}
+
+.story-text h3 {
+  margin-bottom: 20px;
+}
+
+.story-text p {
+  margin-bottom: 15px;
+  line-height: 1.7;
+}
+
+blockquote {
+  border-left: 3px solid #d4af67;
+  padding-left: 20px;
+  margin: 25px 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 500;
+  font-style: italic;
+  color: #002419;
+  line-height: 1.5;
+}
+
+blockquote span {
+  display: block;
+  margin-top: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 768px) {
+  .story {
+    flex-direction: column;
+  }
+  .story-image {
+    width: 100%;
+    flex: auto;
+    min-height: 300px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+}
+</style>

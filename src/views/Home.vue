@@ -2,14 +2,16 @@
   <section class="hero">
     <h1>Taste of Asia</h1>
     <p>Authentic Thai, Lao & Vietnamese Cuisine</p>
+
     <div class="hero-buttons">
-      <v-btn color="#d4af67" to="/menu"> View Menu </v-btn>
+      <v-btn color="#d4af67" to="/menu">View Menu</v-btn>
       <v-btn variant="outlined" to="/reservations"> Reserve a Table </v-btn>
     </div>
   </section>
+
   <section class="story">
     <div class="story-image">
-      <p>Restaurant photo</p>
+      <img src="../assets/photos/lina.jpg" alt="Lina Vongkaysone" />
     </div>
 
     <div class="story-text">
@@ -64,28 +66,39 @@
       </p>
     </div>
   </section>
+
   <section class="featured">
-    <h2>From Our Kitchen</h2>
+    <h2>Featured</h2>
     <p>A little taste of home.</p>
 
     <div class="dishes">
       <div class="dish">
-        <div class="dish-image">Food photo</div>
-        <h3>Heavenly Beef</h3>
+        <img
+          class="dish-image"
+          src="../assets/photos/pad-thai.jpg"
+          alt="Pad Thai"
+        />
+        <h3>Pad Thai</h3>
       </div>
 
       <div class="dish">
-        <div class="dish-image">Food photo</div>
-        <h3>Lao Sausage</h3>
+        <img
+          class="dish-image"
+          src="../assets/photos/issan-pad-ga-pow.jpg"
+          alt="Issan Pad Ga Pow"
+        />
+        <h3>Issan Pad Ga Pow</h3>
       </div>
 
       <div class="dish">
-        <div class="dish-image">Food photo</div>
+        <img class="dish-image" src="../assets/photos/pho.jpg" alt="Pho" />
         <h3>Pho</h3>
       </div>
     </div>
-    <v-btn color="#d4af67" to="/menu"> Explore Our Menu </v-btn>
+
+    <v-btn color="#d4af67" to="/menu">Explore Our Menu</v-btn>
   </section>
+
   <section class="reserve">
     <h2>There's a Place for You at Our Table</h2>
 
@@ -94,14 +107,20 @@
       with loved ones, we look forward to welcoming you.
     </p>
 
-    <v-btn color="#002419" to="/reservations"> Reserve a Table </v-btn>
+    <v-btn color="#002419" to="/reservations">Reserve a Table</v-btn>
   </section>
 </template>
+
 <style scoped>
 .hero {
   background-color: #002419;
+  background-image:
+    linear-gradient(rgba(0, 25, 18, 0.65), rgba(0, 25, 18, 0.65)),
+    url("../assets/photos/hero.jpg");
+  background-size: cover;
+  background-position: center;
   color: #f5efe4;
-  min-height: 500px;
+  min-height: 600px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -112,7 +131,7 @@
 
 .hero h1 {
   font-family: "Cormorant Garamond", serif;
-  font-size: 60px;
+  font-size: 80px;
   font-weight: normal;
   color: #d4af67;
 }
@@ -138,12 +157,19 @@
 }
 
 .story-image {
-  background-color: #ddd5c7;
-  min-height: 400px;
   flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.story-image img {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  display: block;
+  border: 2px solid #d4af67;
 }
 
 .story-text {
@@ -186,6 +212,7 @@ blockquote span {
   font-weight: 400;
   font-style: normal;
 }
+
 .featured {
   background-color: #002419;
   color: #f5efe4;
@@ -213,11 +240,10 @@ blockquote span {
 }
 
 .dish-image {
-  background-color: #103e32;
+  width: 100%;
   height: 280px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  object-fit: cover;
+  display: block;
 }
 
 .dish h3 {
@@ -226,6 +252,7 @@ blockquote span {
   margin-top: 15px;
   color: #d4af67;
 }
+
 .reserve {
   background-color: #f5efe4;
   color: #002419;
@@ -243,18 +270,18 @@ blockquote span {
   margin: 20px auto 30px;
   line-height: 1.7;
 }
+
 @media (max-width: 768px) {
   .story {
     flex-direction: column;
   }
+
   .story-image {
     width: 100%;
-    flex: auto;
-    min-height: 300px;
   }
 
   .hero h1 {
-    font-size: 42px;
+    font-size: 48px;
   }
 }
 </style>

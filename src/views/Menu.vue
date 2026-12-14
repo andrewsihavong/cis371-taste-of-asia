@@ -22,33 +22,57 @@
       </p>
 
       <div
-        v-for="item in itemsInCategory(category)"
-        :key="item.id"
-        class="menu-item"
+        class="category-content"
+        :class="{ 'photo-right': rightSideCategories.includes(category) }"
       >
-        <div class="item-heading">
-          <h3>{{ item.name }}</h3>
-          <div class="gold-line"></div>
-          <span>${{ item.price.toFixed(2) }}</span>
+        <div
+          class="photo-column"
+          :class="{ 'empty-photo-column': !categoryPhotos[category] }"
+        >
+          <figure
+            v-for="photo in categoryPhotos[category]"
+            :key="photo.name"
+            class="menu-photo"
+          >
+            <img :src="photo.image" :alt="photo.name" loading="lazy" />
+
+            <figcaption>{{ photo.name }}</figcaption>
+          </figure>
         </div>
 
-        <p>{{ item.description }}</p>
+        <div class="menu-items">
+          <div
+            v-for="item in itemsInCategory(category)"
+            :key="item.id"
+            class="menu-item"
+          >
+            <div class="item-heading">
+              <h3>{{ item.name }}</h3>
+              <div class="gold-line"></div>
+              <span>${{ item.price.toFixed(2) }}</span>
+            </div>
 
-        <v-btn
-          v-if="userId"
-          variant="outlined"
-          color="#002419"
-          size="small"
-          class="favorite-button"
-          :disabled="saving"
-          @click="saveFavorite(item.id)"
-        >
-          Save to Favorites
-        </v-btn>
+            <p>{{ item.description }}</p>
 
-        <p v-if="favoriteItemId === item.id">
-          {{ favoriteMessage }}
-        </p>
+            <v-btn
+              v-if="userId"
+              variant="outlined"
+              color="#002419"
+              size="small"
+              class="favorite-button"
+              :disabled="saving"
+              @click="saveFavorite(item.id)"
+            >
+              Save to Favorites
+            </v-btn>
+
+            <p v-if="favoriteItemId === item.id">
+              {{ favoriteMessage }}
+            </p>
+          </div>
+        </div>
+
+        <div class="photo-spacer"></div>
       </div>
     </section>
   </section>
@@ -59,6 +83,17 @@ import { ref, onUnmounted } from "vue";
 import { collection, getDocs, doc, setDoc } from "firebase/firestore";
 import { onAuthStateChanged } from "firebase/auth";
 import { db, auth } from "../firebase";
+
+import chickenWings from "../assets/photos/chicken-wings.jpg";
+import somTom from "../assets/photos/som-tom.jpg";
+import vermicelli from "../assets/photos/vermicelli-noodle.jpg";
+import pho from "../assets/photos/pho.jpg";
+import laoSausage from "../assets/photos/lao-sausage.jpg";
+import issan from "../assets/photos/issan-pad-ga-pow.jpg";
+import pineappleRice from "../assets/photos/pineapple-curry-fried-rice.jpg";
+import padSiEw from "../assets/photos/pad-si-ew.jpg";
+import greenCurry from "../assets/photos/green-curry.jpg";
+import yellowCurry from "../assets/photos/yellow-curry.jpg";
 
 interface MenuItem {
   id: string;
@@ -92,6 +127,31 @@ const categories = [
   "Drinks",
 ];
 
+const rightSideCategories = ["Salads", "Pho", "Stir Fry", "Fried Noodles"];
+
+const categoryPhotos: Record<string, { name: string; image: string }[]> = {
+  Appetizers: [{ name: "Chicken Wings", image: chickenWings }],
+
+  Salads: [{ name: "Som Tom", image: somTom }],
+
+  Noodles: [{ name: "Vermicelli Noodle", image: vermicelli }],
+
+  Pho: [{ name: "Pho", image: pho }],
+
+  "Lao Specialties": [{ name: "Lao Sausage", image: laoSausage }],
+
+  "Stir Fry": [{ name: "Issan Pad Ga Pow", image: issan }],
+
+  "Fried Rice": [{ name: "Pineapple Curry Fried Rice", image: pineappleRice }],
+
+  "Fried Noodles": [{ name: "Pad Si Ew", image: padSiEw }],
+
+  Curries: [
+    { name: "Green Curry", image: greenCurry },
+    { name: "Yellow Curry", image: yellowCurry },
+  ],
+};
+
 const proteinChoices =
   "Choice of chicken, beef, vegetables or tofu. Shrimp +$3, seafood +$5.";
 
@@ -113,7 +173,6 @@ const categoryDescriptions: Record<string, string> = {
   Drinks: "Something refreshing to complement your meal.",
 };
 
-// Retrieve menu items from Firestore
 function loadMenu() {
   getDocs(collection(db, "menuItems"))
     .then((snapshot) => {
@@ -137,12 +196,10 @@ function loadMenu() {
     });
 }
 
-// Return dishes belonging to a category
 function itemsInCategory(category: string) {
   return menuItems.value.filter((item) => item.category === category);
 }
 
-// Check whether the user is logged in
 const unsubscribe = onAuthStateChanged(auth, (user) => {
   if (user) {
     userId.value = user.uid;
@@ -154,7 +211,6 @@ const unsubscribe = onAuthStateChanged(auth, (user) => {
   favoriteItemId.value = "";
 });
 
-// Save a dish to the user's favorites
 function saveFavorite(menuItemId: string) {
   if (!userId.value) {
     return;
@@ -190,7 +246,7 @@ loadMenu();
 .menu-page {
   background-color: #f5efe4;
   color: #002419;
-  padding: 60px 8%;
+  padding: 60px 4%;
 }
 
 .menu-page h1 {
@@ -215,8 +271,8 @@ loadMenu();
 }
 
 .menu-category {
-  max-width: 850px;
-  margin: 0 auto 60px;
+  max-width: 1400px;
+  margin: 0 auto 70px;
 }
 
 .menu-category h2 {
@@ -231,6 +287,50 @@ loadMenu();
   font-size: 14px;
   font-style: italic;
   margin-bottom: 35px;
+}
+
+/* Keep equal space on both sides of the menu */
+.category-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.photo-right {
+  flex-direction: row-reverse;
+}
+
+.photo-column,
+.photo-spacer {
+  flex: 0 0 200px;
+}
+
+.menu-photo {
+  margin-bottom: 25px;
+}
+
+.menu-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid #d4af67;
+}
+
+.menu-photo figcaption {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  font-weight: 500;
+  font-style: italic;
+  text-align: center;
+  margin-top: 10px;
+  color: #002419;
+}
+
+.menu-items {
+  flex: 1;
+  max-width: 850px;
+  min-width: 0;
 }
 
 .menu-item {
@@ -250,6 +350,7 @@ loadMenu();
 
 .gold-line {
   flex: 1;
+  min-width: 10px;
   height: 1px;
   background-color: #d4af67;
 }
@@ -257,6 +358,7 @@ loadMenu();
 .item-heading span {
   font-family: "Cormorant Garamond", serif;
   font-size: 25px;
+  white-space: nowrap;
 }
 
 .menu-item p {
@@ -267,5 +369,41 @@ loadMenu();
 
 .favorite-button {
   margin-top: 10px;
+}
+
+/* Adjust the layout for smaller screens */
+@media (max-width: 1100px) {
+  .category-content,
+  .photo-right {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .photo-column {
+    flex: auto;
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .photo-spacer,
+  .empty-photo-column {
+    display: none;
+  }
+
+  .menu-items {
+    width: 100%;
+  }
+
+  .item-heading {
+    gap: 10px;
+  }
+
+  .item-heading h3 {
+    font-size: 23px;
+  }
+
+  .item-heading span {
+    font-size: 22px;
+  }
 }
 </style>
